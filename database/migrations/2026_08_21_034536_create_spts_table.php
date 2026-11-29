@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     public function up(): void
-    {
+{
+    if (!Schema::hasTable('spt')) {
         Schema::create('spt', function (Blueprint $table) {
             $table->id();
 
@@ -41,7 +42,7 @@ return new class extends Migration
             $table->timestamps();
         });
     }
-
+}
     public function down(): void
     {
         Schema::dropIfExists('spt');
