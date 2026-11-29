@@ -142,7 +142,7 @@ Route::post('/login', function () {
             'Username/email atau password salah.'
         );
 
-})->middleware('throttle:5,1')->name('login');
+})->middleware('throttle:5,1')->name('login.submit');
 
 
 // =====================================================
