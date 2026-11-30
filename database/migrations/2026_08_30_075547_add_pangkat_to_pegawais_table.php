@@ -8,15 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('pegawais', function (Blueprint $table) {
-            $table->string('pangkat')->nullable()->after('jabatan');
-        });
+        if (!Schema::hasColumn('pegawais', 'pangkat')) {
+            Schema::table('pegawais', function (Blueprint $table) {
+                $table->string('pangkat')->nullable()->after('jabatan');
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('pegawais', function (Blueprint $table) {
-            $table->dropColumn('pangkat');
-        });
+        if (Schema::hasColumn('pegawais', 'pangkat')) {
+            Schema::table('pegawais', function (Blueprint $table) {
+                $table->dropColumn('pangkat');
+            });
+        }
     }
 };
