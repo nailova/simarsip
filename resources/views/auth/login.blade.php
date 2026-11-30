@@ -2445,7 +2445,7 @@
 
             <form
                 method="POST"
-                action="{{ route('login') }}"
+                action="{{ secure_url('/login') }}"
                 class="login-form">
 
                 @csrf
