@@ -8,19 +8,29 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('spt', function (Blueprint $table) {
-            $table->dropColumn([
-                'nama_pegawai',
-                'jabatan',
-            ]);
-        });
+        if (Schema::hasColumn('spt', 'nama_pegawai')) {
+            Schema::table('spt', function (Blueprint $table) {
+                $table->dropColumn('nama_pegawai');
+            });
+        }
+
+        if (Schema::hasColumn('spt', 'jabatan')) {
+            Schema::table('spt', function (Blueprint $table) {
+                $table->dropColumn('jabatan');
+            });
+        }
     }
 
     public function down(): void
     {
         Schema::table('spt', function (Blueprint $table) {
-            $table->text('nama_pegawai')->nullable();
-            $table->text('jabatan')->nullable();
+            if (!Schema::hasColumn('spt', 'nama_pegawai')) {
+                $table->text('nama_pegawai')->nullable();
+            }
+
+            if (!Schema::hasColumn('spt', 'jabatan')) {
+                $table->text('jabatan')->nullable();
+            }
         });
     }
 };
